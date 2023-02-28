@@ -96,17 +96,21 @@ elif [[ $ACTION == "revert" ]]; then
         if [[ ! -z $file_exist && $file_exist != " " ]]; then
             cp $WPA_CONF_BACKUP $WPA_CONF
             if [[ $? -eq 0 ]]; then
-                echo -e "Network configurations in $WPA_CONF reverted successfully"
+		value=$(diff -d $WPA_CONF_BACKUP $WPA_CONF)
+		if [ -z "$value" ];then
+                    echo -e "Network configurations in $WPA_CONF reverted successfully"
+		else
+		    echo -e "Files in $WPA_CONF_BACKUP and $WPA_CONF are not same"
+		    echo -e "$WPA_CONF Network configurations revert failed"
+		fi
             else
                 echo -e "$WPA_CONF Network configurations revert failed"
             fi
-            echo -e "\nCurrent data in $WPA_CONF:"
-            cat $WPA_CONF
         else
-            echo "$WPA_CONF file not found to revert the Network configurations"
+            echo "$WPA_CONF file not found to revert the Network configurations.Configuration revert failed"
         fi
     else
-        echo $WPA_CONF_BACKUP file not found
+        echo "$WPA_CONF_BACKUP file not found.Configuration revert failed"
     fi
 fi
 

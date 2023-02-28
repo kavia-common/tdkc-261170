@@ -176,42 +176,16 @@ if "SUCCESS" in result.upper() :
         actualresult = tdkTestObj.getResult();
         if expectedresult in actualresult:
             cmdOutput = tdkTestObj.getResultDetails();
-            print "ACTUAL RESULT  : Command Execution to revert network configuration Success"
-            print "wpa_supplicant.conf updated successfully\n"
-            tdkTestObj.setResultStatus("SUCCESS");
-
-            print "\nTEST STEP 5 : To get wpa_supplicant.conf after removing network config details"
-            print "EXPECTED RESULT : reverted wpa_supplicant.conf should be obtained"
-            tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
-            expectedresult = "SUCCESS"
-            cmd  = "cat /etc/wpa_supplicant.conf"
-            print "Command to be executed : %s" %(cmd)
-            tdkTestObj.addParameter("command", cmd);
-            tdkTestObj.executeTestCase(expectedresult);
-            actualresult = tdkTestObj.getResult();
-            if expectedresult in actualresult:
-                cmdOutput = tdkTestObj.getResultDetails();
-                cmdOutput =  str(cmdOutput).replace('\\n',"\n").replace("\\\"","\"")
-                print "ACTUAL RESULT  : Command Execution to get reverted wpa_supplicant.conf Success"
-                print "Value Returned : "
-                print(cmdOutput)
-
-                print "\nTEST STEP 6 : To check whether network configurations in wpa_supplicant.conf removed"
-                print "EXPECTED RESULT : configurations set should not be available"
-                if ssid not in cmdOutput and psk not in cmdOutput:
-                    print "ACTUAL RESULT   : network configurations reverted successfully"
-                    print "[TEST EXECUTION RESULT] : SUCCESS\n"
-                    tdkTestObj.setResultStatus("SUCCESS");
-                    print "Rebooting the device to reset the network connections"
-                    obj.initiateReboot();
-                else:
-                    print "ACTUAL RESULT   : network configurations not reverted"
-                    print "[TEST EXECUTION RESULT] : FAILURE\n"
-                    tdkTestObj.setResultStatus("FAILURE");
-            else:
-                print "ACTUAL RESULT  : Command execution to get reverted wpa_supplicant.conf Failed"
-                print "Value Returned : %s\n" %(cmdOutput)
+            if "revert failed" in cmdOutput:
+                print "ACTUAL RESULT   : network configurations not reverted"
+                print "[TEST EXECUTION RESULT] : FAILURE\n"
                 tdkTestObj.setResultStatus("FAILURE");
+            else:
+                print "ACTUAL RESULT   : network configurations reverted successfully"
+                print "[TEST EXECUTION RESULT] : SUCCESS\n"
+                tdkTestObj.setResultStatus("SUCCESS");
+                print "Rebooting the device to reset the network connections"
+                obj.initiateReboot();
         else:
             print "ACTUAL RESULT  : Command execution to revert network configuration Failed"
             print "Value Returned : %s\n" %(cmdOutput)
