@@ -93,41 +93,41 @@ obj.configureTestCase(ip,port,'sysutil_IsCameraDeviceDetected');
 
 #Get the result of connection with test component and RDKC
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
     expectedresult = "SUCCESS"
-    print "\nTEST STEP 1 : To check whether Camera Device is detected or not"
-    print "EXPECTED RESULT : Should get the entry /dev/video0"
+    print("\nTEST STEP 1 : To check whether Camera Device is detected or not")
+    print("EXPECTED RESULT : Should get the entry /dev/video0")
     tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
     cmd = "ls /dev/video0"
-    print "Command to be executed : %s" %(cmd)
+    print("Command to be executed : %s" %(cmd))
     tdkTestObj.addParameter("command", cmd);
     tdkTestObj.executeTestCase(expectedresult);
     actualresult = tdkTestObj.getResult();
     if expectedresult in actualresult:
         cmdOutput = tdkTestObj.getResultDetails();
         cmdOutput = cmdOutput.replace('\\n',"");
-        print "ACTUAL RESULT  : Command Execution to detect Camera device success"
-        print "Value Returned : %s\n" %(cmdOutput)
+        print("ACTUAL RESULT  : Command Execution to detect Camera device success")
+        print("Value Returned : %s\n" %(cmdOutput))
 
-        print "TEST STEP 2 : To check whether /dev/video0 is found or not"
-        print "EXPECTED RESULT : /dev/video0 should be available"
+        print("TEST STEP 2 : To check whether /dev/video0 is found or not")
+        print("EXPECTED RESULT : /dev/video0 should be available")
         if cmdOutput.strip(" ") == "/dev/video0":
-            print "ACTUAL RESULT   : /dev/video0 Found : Camera Device detected"            
-            print "[TEST EXECUTION RESULT] : SUCCESS\n"
+            print("ACTUAL RESULT   : /dev/video0 Found : Camera Device detected")
+            print("[TEST EXECUTION RESULT] : SUCCESS\n")
             tdkTestObj.setResultStatus("SUCCESS");
         else:
-            print "ACTUAL RESULT   : /dev/video0 Not Found : Camera Device not detected"
-            print "[TEST EXECUTION RESULT] : FAILURE\n"
+            print("ACTUAL RESULT   : /dev/video0 Not Found : Camera Device not detected")
+            print("[TEST EXECUTION RESULT] : FAILURE\n")
             tdkTestObj.setResultStatus("FAILURE");
     else:
-        print "ACTUAL RESULT  : Command execution to detect Camera device Failed"
-        print "Value Returned : %s\n" %(cmdOutput)
+        print("ACTUAL RESULT  : Command execution to detect Camera device Failed")
+        print("Value Returned : %s\n" %(cmdOutput))
         tdkTestObj.setResultStatus("FAILURE");
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");

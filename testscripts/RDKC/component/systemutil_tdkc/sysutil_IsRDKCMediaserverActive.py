@@ -93,43 +93,41 @@ obj.configureTestCase(ip,port,'sysutil_IsRDKCMediaserverActive');
 
 #Get the result of connection with test component and RDKC
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
     expectedresult = "SUCCESS"
-    print "\nTEST STEP 1 : To check whether rdkcmediaserver binary is running or not"
-    print "EXPECTED RESULT : Should get rdkcmediaserver entry in ps command"
+    print("\nTEST STEP 1 : To check whether rdkcmediaserver binary is running or not")
+    print("EXPECTED RESULT : Should get rdkcmediaserver entry in ps command")
     tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
     cmd = "ps -Af | grep rdkcmediaserver | grep -v grep"
-    print "Command to be executed : %s" %(cmd)
+    print("Command to be executed : %s" %(cmd))
     tdkTestObj.addParameter("command", cmd);
     tdkTestObj.executeTestCase(expectedresult);
     actualresult = tdkTestObj.getResult();
     if expectedresult in actualresult:
         cmdOutput = tdkTestObj.getResultDetails();
         cmdOutput = cmdOutput.replace('\\n',"");
-        print "ACTUAL RESULT  : Command Execution to check rdkcmediaserver binary active status success"
-        print "Value Returned : %s\n" %(cmdOutput)
+        print("ACTUAL RESULT  : Command Execution to check rdkcmediaserver binary active status success")
+        print("Value Returned : %s\n" %(cmdOutput))
 
-        print "TEST STEP 2 : To check whether rdkcmediaserver listed in ps command output"
-        print "EXPECTED RESULT : rdkcmediaserver binary should be listed"
+        print("TEST STEP 2 : To check whether rdkcmediaserver listed in ps command output")
+        print("EXPECTED RESULT : rdkcmediaserver binary should be listed")
         if "rdkcmediaserver" in cmdOutput.strip(" "):
-            print "ACTUAL RESULT   : rdkcmediaserver binary is running"
-            print "[TEST EXECUTION RESULT] : SUCCESS\n"
+            print("ACTUAL RESULT   : rdkcmediaserver binary is running")
+            print("[TEST EXECUTION RESULT] : SUCCESS\n")
             tdkTestObj.setResultStatus("SUCCESS");
         else:
-            print "ACTUAL RESULT   :rdkcmediaserver binary not running"
-            print "[TEST EXECUTION RESULT] : FAILURE\n"
+            print("ACTUAL RESULT   :rdkcmediaserver binary not running")
+            print("[TEST EXECUTION RESULT] : FAILURE\n")
             tdkTestObj.setResultStatus("FAILURE");
     else:
-        print "ACTUAL RESULT  : Command execution to check rdkcmediaserver binary active status Failed"
-        print "Value Returned : %s\n" %(cmdOutput)
+        print("ACTUAL RESULT  : Command execution to check rdkcmediaserver binary active status Failed")
+        print("Value Returned : %s\n" %(cmdOutput))
         tdkTestObj.setResultStatus("FAILURE");
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");
-
-

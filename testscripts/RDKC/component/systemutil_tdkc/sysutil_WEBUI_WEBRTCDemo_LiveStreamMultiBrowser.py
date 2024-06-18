@@ -106,7 +106,7 @@ obj.configureTestCase(ip,port,'sysutil_WEBUI_WEBRTCDemo_LiveStreamMultiBrowser')
 
 #Get the result of connection with test component and STB
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
@@ -138,36 +138,36 @@ if "SUCCESS" in result.upper() :
     #Launch WEBRTC Demo page and play video stream
     if wifiConnStatus == "TRUE" and camStreamStatus == "TRUE":
         #Set Selenium grid
-        print "\nTEST STEP : Start selenium Hub, Node and launch the URL in browser"
-        print "EXPECTED RESULT : selenium Hub & Node should be started, URL should be opened in browser"
+        print("\nTEST STEP : Start selenium Hub, Node and launch the URL in browser")
+        print("EXPECTED RESULT : selenium Hub & Node should be started, URL should be opened in browser")
         webrtcDemoURL = tdkcConfigParserUtility.webrtcDemoURL
         UICheckXpath = tdkcConfigParserUtility.UICheckXpath
         UICheckData = tdkcConfigParserUtility.UICheckData
         driver1,status1 = tdkcWEBUIUtility.startSeleniumGrid(tdkTestObj,webrtcDemoURL,UICheckXpath,UICheckData,"NoLogin");
         if status1 == "SUCCESS":
             tdkTestObj.setResultStatus("SUCCESS");
-            print "ACTUAL RESULT : selenium Hub & Node started , URL opened in browser1 successfully\n"
+            print("ACTUAL RESULT : selenium Hub & Node started , URL opened in browser1 successfully\n")
 
             status2,driver2 = openLocalWebUI(tdkTestObj,webrtcDemoURL,"NoLogin",UICheckXpath,UICheckData);
             if status2 == "SUCCESS":
                 tdkTestObj.setResultStatus("SUCCESS");
-                print "ACTUAL RESULT : selenium Hub & Node started , URL opened in browser2 successfully\n"
+                print("ACTUAL RESULT : selenium Hub & Node started , URL opened in browser2 successfully\n")
 
                 status1 = tdkcUtility.updateWEBRTCDemoPage(driver1);
                 status2 = tdkcUtility.updateWEBRTCDemoPage(driver2);
                 if status1 == "SUCCESS" and status2 == "SUCCESS":
                     tdkTestObj.setResultStatus("SUCCESS");
-                    print "\nTEST STEP : Start playing video stream by clicking the play button in both browser"
-                    print "EXPECTED RESULT : Play button should be clicked to start the video"
+                    print("\nTEST STEP : Start playing video stream by clicking the play button in both browser")
+                    print("EXPECTED RESULT : Play button should be clicked to start the video")
                     status1 = tdkcWEBUIUtility.playStreamInWEBUI(driver1);
                     status2 = tdkcWEBUIUtility.playStreamInWEBUI(driver2);
                     if status1 == "SUCCESS" and status2 == "SUCCESS":
                         tdkTestObj.setResultStatus("SUCCESS");
-                        print "ACTUAL RESULT : Started playing video stream in both browsers successfully"
+                        print("ACTUAL RESULT : Started playing video stream in both browsers successfully")
 
                         time.sleep(60)
-                        print "\nTEST STEP: check whether video is playing or not, using rms & browser logs"
-                        print "EXPECTED RESULT : Should get Client joined,WebRTC connection started & DTLS handshake is 1"
+                        print("\nTEST STEP: check whether video is playing or not, using rms & browser logs")
+                        print("EXPECTED RESULT : Should get Client joined,WebRTC connection started & DTLS handshake is 1")
                         tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
                         expectedresult = "SUCCESS"
                         data1="Client joined"
@@ -175,7 +175,7 @@ if "SUCCESS" in result.upper() :
                         data3="DTLS handshake is 1"
                         data4 = "Video added"
                         cmd = "awk '/" + data1 + "/{print $0} /" + data2 + "/{print $0} /" + data3 + "/{print $0}' /opt/logs/rms.*.log"
-                        print "Command to be executed : %s" %(cmd)
+                        print("Command to be executed : %s" %(cmd))
                         tdkTestObj.addParameter("command", cmd);
                         tdkTestObj.executeTestCase(expectedresult);
                         actualresult = tdkTestObj.getResult();
@@ -184,28 +184,28 @@ if "SUCCESS" in result.upper() :
                         if expectedresult in actualresult and expectedresult in status1 and expectedresult in status2:
                             cmdOutput = tdkTestObj.getResultDetails();
                             cmdOutput = str(cmdOutput).replace('\\n',"\n").replace("\\\"","\"")
-                            print "Value Returned : "
-                            print cmdOutput
-                            print "Browser1 logs  : "
-                            print msg1
-                            print "Browser2 logs  : "
-                            print msg2
+                            print("Value Returned : ")
+                            print(cmdOutput)
+                            print("Browser1 logs  : ")
+                            print(msg1)
+                            print("Browser2 logs  : ")
+                            print(msg2)
                             if data1 and data2 and data3 in cmdOutput and data4 in msg1 and data4 in msg2:
                                 tdkTestObj.setResultStatus("SUCCESS");
-                                print "ACTUAL RESULT : video is playing properly in web UI"
-                                print "[TEST EXECUTION RESULT :SUCCESS]\n"
+                                print("ACTUAL RESULT : video is playing properly in web UI")
+                                print("[TEST EXECUTION RESULT :SUCCESS]\n")
                             else:
                                 tdkTestObj.setResultStatus("FAILURE");
-                                print "ACTUAL RESULT : video is not playing properly in web UI"
-                                print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                                print("ACTUAL RESULT : video is not playing properly in web UI")
+                                print("[TEST EXECUTION RESULT ] : FAILURE\n")
                         else:
                             tdkTestObj.setResultStatus("FAILURE");
-                            print "ACTUAL RESULT : Not able to check whether video is playing or not"
-                            print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                            print("ACTUAL RESULT : Not able to check whether video is playing or not")
+                            print("[TEST EXECUTION RESULT ] : FAILURE\n")
                     else:
                         tdkTestObj.setResultStatus("FAILURE");
-                        print "ACTUAL RESULT : Playing video stream in browsers failed"
-                        print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                        print("ACTUAL RESULT : Playing video stream in browsers failed")
+                        print("[TEST EXECUTION RESULT ] : FAILURE\n")
                 else:
                     tdkTestObj.setResultStatus("FAILURE");
 
@@ -213,25 +213,25 @@ if "SUCCESS" in result.upper() :
             else:
                 driver2QuitStatus = "SUCCESS"
                 tdkTestObj.setResultStatus("FAILURE");
-                print "Failed to set selenium grid and launch the WEBRTC Demo URL in browser2"
-                print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                print("Failed to set selenium grid and launch the WEBRTC Demo URL in browser2")
+                print("[TEST EXECUTION RESULT ] : FAILURE\n")
 
             #Kill web-driver
             driver1QuitStatus = tdkcWEBUIUtility.kill_web_driver(driver1);
 
             #Kill selenium hub and node
-            print "Kill selenium hub and node"
+            print("Kill selenium hub and node")
             status = tdkcWEBUIUtility.kill_hub_node()
             if "SUCCESS" in status and driver1QuitStatus == "SUCCESS" and driver2QuitStatus == "SUCCESS":
                 tdkTestObj.setResultStatus("SUCCESS");
-                print "SUCCESS: WebUI post-requisite set successfully\n"
+                print("SUCCESS: WebUI post-requisite set successfully\n")
             else:
                 tdkTestObj.setResultStatus("FAILURE");
-                print "FAILURE: WebUI post-requisite not set\n"
+                print("FAILURE: WebUI post-requisite not set\n")
         else:
             tdkTestObj.setResultStatus("FAILURE");
-            print "Failed to set selenium grid and launch the WEBRTC Demo URL in browser1"
-            print "[TEST EXECUTION RESULT ] : FAILURE\n"
+            print("Failed to set selenium grid and launch the WEBRTC Demo URL in browser1")
+            print("[TEST EXECUTION RESULT ] : FAILURE\n")
 
     #Setting post-requisite : disconnect wifi & revert rms conf
     if expectedresult in wifiConfStatus and expectedresult in rmsConfStatus:
@@ -239,12 +239,10 @@ if "SUCCESS" in result.upper() :
         revertRMSConfStatus  = tdkcUtility.revertRMSConf(obj);
 
         if expectedresult in revertWIFIConfStatus and expectedresult in revertRMSConfStatus:
-            print "Rebooting the device to reset the network connections & rms conf ..."
+            print("Rebooting the device to reset the network connections & rms conf ...")
             obj.initiateReboot();
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");
-
-

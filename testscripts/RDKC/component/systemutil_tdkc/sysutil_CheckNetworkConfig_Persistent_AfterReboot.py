@@ -97,7 +97,7 @@ obj.configureTestCase(ip,port,'sysutil_CheckNetworkConfig_Persistent_AfterReboot
 
 #Get the result of connection with test component and RDKC
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
@@ -109,91 +109,90 @@ if "SUCCESS" in result.upper() :
     psk  = tdkcConfigParserUtility.psk
     tdk_path  = tdkcConfigParserUtility.tdk_path
     if (len(ssid.strip()) == 0 or len(psk.strip()) == 0 or len(tdk_path.strip()) == 0):
-        print "Error : Empty parameters in device config file : cannot procced"
+        print("Error : Empty parameters in device config file : cannot procced")
         exit();
     else:
         ssid.replace("$","\$")
         psk.replace("$","\$")
 
-    print "\nTEST STEP 1 : To set network configurations in wpa_supplicant.conf file"
-    print "EXPECTED RESULT : wpa_supplicant.conf should be updated"
+    print("\nTEST STEP 1 : To set network configurations in wpa_supplicant.conf file")
+    print("EXPECTED RESULT : wpa_supplicant.conf should be updated")
     tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
     cmd = "sh " + tdk_path + "updateNetworkConfig.sh \"configure\" \"" + ssid + "\" \"" + psk + "\""
-    print "Command to be executed : %s" %(cmd)
+    print("Command to be executed : %s" %(cmd))
     tdkTestObj.addParameter("command", cmd);
     tdkTestObj.executeTestCase(expectedresult);
     actualresult = tdkTestObj.getResult();
     if expectedresult in actualresult:
         cmdOutput = tdkTestObj.getResultDetails();
-        print "ACTUAL RESULT  : Command Execution to set network configuration success"
-        print "wpa_supplicant.conf updated successfully\n"
+        print("ACTUAL RESULT  : Command Execution to set network configuration success")
+        print("wpa_supplicant.conf updated successfully\n")
         tdkTestObj.setResultStatus("SUCCESS");
 
         #Reboot
         obj.initiateReboot();
 
-        print "\nTEST STEP 2 : To get wpa_supplicant.conf after updating network config details"
-        print "EXPECTED RESULT : updated wpa_supplicant.conf should be obtained"
+        print("\nTEST STEP 2 : To get wpa_supplicant.conf after updating network config details")
+        print("EXPECTED RESULT : updated wpa_supplicant.conf should be obtained")
         tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
         expectedresult = "SUCCESS"
         cmd  = "cat /etc/wpa_supplicant.conf"
-        print "Command to be executed : %s" %(cmd)
+        print("Command to be executed : %s" %(cmd))
         tdkTestObj.addParameter("command", cmd);
         tdkTestObj.executeTestCase(expectedresult);
         actualresult = tdkTestObj.getResult();
         if expectedresult in actualresult:
             cmdOutput = tdkTestObj.getResultDetails();
             cmdOutput =  str(cmdOutput).replace('\\n',"\n").replace("\\\"","\"")
-            print "ACTUAL RESULT  : Command Execution to get updated wpa_supplicant.conf success"
-            print "Value Returned : "
+            print("ACTUAL RESULT  : Command Execution to get updated wpa_supplicant.conf success")
+            print("Value Returned : ")
             print(cmdOutput)
 
-            print "\nTEST STEP 3 : To check whether network configurations in wpa_supplicant.conf retained"
-            print "EXPECTED RESULT : Network configurations set should be available"
+            print("\nTEST STEP 3 : To check whether network configurations in wpa_supplicant.conf retained")
+            print("EXPECTED RESULT : Network configurations set should be available")
             if ssid in cmdOutput and psk in cmdOutput:
-                print "ACTUAL RESULT   : network configurations retained"
-                print "[TEST EXECUTION RESULT] : SUCCESS\n"
+                print("ACTUAL RESULT   : network configurations retained")
+                print("[TEST EXECUTION RESULT] : SUCCESS\n")
                 tdkTestObj.setResultStatus("SUCCESS");
             else:
-                print "ACTUAL RESULT   : network configurations not retained"
-                print "[TEST EXECUTION RESULT] : FAILURE\n"
+                print("ACTUAL RESULT   : network configurations not retained")
+                print("[TEST EXECUTION RESULT] : FAILURE\n")
                 tdkTestObj.setResultStatus("FAILURE");
         else:
-            print "ACTUAL RESULT  : Command execution to get updated wpa_supplicant.conf Failed"
-            print "Value Returned : %s\n" %(cmdOutput)
+            print("ACTUAL RESULT  : Command execution to get updated wpa_supplicant.conf Failed")
+            print("Value Returned : %s\n" %(cmdOutput))
             tdkTestObj.setResultStatus("FAILURE");
 
-        print "TEST STEP 4 : Revert wpa_supplicant.conf file"
-        print "EXPECTED RESULT : Remove the configurations set from wpa_supplicant.conf"
+        print("TEST STEP 4 : Revert wpa_supplicant.conf file")
+        print("EXPECTED RESULT : Remove the configurations set from wpa_supplicant.conf")
         tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
         cmd = "sh " + tdk_path + "updateNetworkConfig.sh \"revert\""
-        print "Command to be executed : %s" %(cmd)
+        print("Command to be executed : %s" %(cmd))
         tdkTestObj.addParameter("command", cmd);
         tdkTestObj.executeTestCase(expectedresult);
         actualresult = tdkTestObj.getResult();
         if expectedresult in actualresult:
             cmdOutput = tdkTestObj.getResultDetails();
             if "revert failed" in cmdOutput:
-                print "ACTUAL RESULT   : network configurations not reverted"
-                print "[TEST EXECUTION RESULT] : FAILURE\n"
+                print("ACTUAL RESULT   : network configurations not reverted")
+                print("[TEST EXECUTION RESULT] : FAILURE\n")
                 tdkTestObj.setResultStatus("FAILURE");
             else:
-                print "ACTUAL RESULT   : network configurations reverted successfully"
-                print "[TEST EXECUTION RESULT] : SUCCESS\n"
+                print("ACTUAL RESULT   : network configurations reverted successfully")
+                print("[TEST EXECUTION RESULT] : SUCCESS\n")
                 tdkTestObj.setResultStatus("SUCCESS");
-                print "Rebooting the device to reset the network connections"
+                print("Rebooting the device to reset the network connections")
                 obj.initiateReboot();
         else:
-            print "ACTUAL RESULT  : Command execution to revert network configuration Failed"
-            print "Value Returned : %s\n" %(cmdOutput)
+            print("ACTUAL RESULT  : Command execution to revert network configuration Failed")
+            print("Value Returned : %s\n" %(cmdOutput))
             tdkTestObj.setResultStatus("FAILURE");
     else:
-        print "ACTUAL RESULT  : Command execution to set network configuration Failed"
-        print "Value Returned : %s\n" %(cmdOutput)
+        print("ACTUAL RESULT  : Command execution to set network configuration Failed")
+        print("Value Returned : %s\n" %(cmdOutput))
         tdkTestObj.setResultStatus("FAILURE");
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");
-

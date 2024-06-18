@@ -79,8 +79,8 @@
   <script_tags />
 </xml>
 '''
-# use tdklib library,which provides a wrapper for tdk testcase script 
-import tdklib; 
+# use tdklib library,which provides a wrapper for tdk testcase script
+import tdklib;
 import tdkcConfigParserUtility;
 from tdkcConfigParserUtility import *;
 import tdkcWEBUIUtility
@@ -97,7 +97,7 @@ obj.configureTestCase(ip,port,'sysutil_WEBUI_WEBRTCDemo_IsUIAccessible');
 
 #Get the result of connection with test component and STB
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
@@ -109,36 +109,36 @@ if "SUCCESS" in result.upper() :
     tdkTestObj = obj.createTestStep('BasicFunction_TDKC');
     tdkTestObj.executeTestCase(expectedresult);
 
-    #Set Selenium grid 
-    print "\nTEST STEP1 : Start selenium Hub, Node and launch the WEBRTC demo URL in browser"
-    print "EXPECTED RESULT : selenium Hub & Node should be started, URL should be accesible & opened in browser"
+    #Set Selenium grid
+    print("\nTEST STEP1 : Start selenium Hub, Node and launch the WEBRTC demo URL in browser")
+    print("EXPECTED RESULT : selenium Hub & Node should be started, URL should be accesible & opened in browser")
     webrtcDemoURL = tdkcConfigParserUtility.webrtcDemoURL
     UICheckXpath  = tdkcConfigParserUtility.UICheckXpath
     UICheckData   = tdkcConfigParserUtility.UICheckData
     driver,status = tdkcWEBUIUtility.startSeleniumGrid(tdkTestObj,webrtcDemoURL,UICheckXpath,UICheckData,"NoLogin");
     if status == "SUCCESS":
         tdkTestObj.setResultStatus("SUCCESS");
-        print "ACTUAL RESULT : selenium Hub & Node started , WEBRTC demo URL is accessible & opened in browser successfully"
-        print "[TEST EXECUTION RESULT] : SUCCESS\n"
+        print("ACTUAL RESULT : selenium Hub & Node started , WEBRTC demo URL is accessible & opened in browser successfully")
+        print("[TEST EXECUTION RESULT] : SUCCESS\n")
 
         #Kill web-driver
         driverQuitStatus = tdkcWEBUIUtility.kill_web_driver(driver);
 
         #Kill selenium hub and node
-        print "Kill selenium hub and node"
+        print("Kill selenium hub and node")
         status = tdkcWEBUIUtility.kill_hub_node()
         if "SUCCESS" in status and driverQuitStatus == "SUCCESS":
             tdkTestObj.setResultStatus("SUCCESS");
-            print "SUCCESS: WebUI post-requisite set successfully\n"
+            print("SUCCESS: WebUI post-requisite set successfully\n")
         else:
             tdkTestObj.setResultStatus("FAILURE");
-            print "FAILURE: WebUI post-requisite not set\n"
+            print("FAILURE: WebUI post-requisite not set\n")
     else:
         tdkTestObj.setResultStatus("FAILURE");
-        print "ACTUAL RESULT : Failed to set selenium grid & launch the WEBRTC demo URL in browser"
-        print "[TEST EXECUTION RESULT] : FAILURE\n"
+        print("ACTUAL RESULT : Failed to set selenium grid & launch the WEBRTC demo URL in browser")
+        print("[TEST EXECUTION RESULT] : FAILURE\n")
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");

@@ -81,12 +81,12 @@
   <script_tags />
 </xml>
 '''
-# use tdklib library,which provides a wrapper for tdk testcase script 
+# use tdklib library,which provides a wrapper for tdk testcase script
 import tdklib;
 import tdkcConfigParserUtility;
 from tdkcConfigParserUtility import *;
 import time
- 
+
 
 #Test component to be tested
 obj = tdklib.TDKScriptingLibrary("systemutil_tdkc","1");
@@ -99,7 +99,7 @@ obj.configureTestCase(ip,port,'sysutil_IsCameraDeviceStreaming');
 
 #Get the result of connection with test component and STB
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
@@ -107,81 +107,81 @@ if "SUCCESS" in result.upper() :
 
     #Parsing device config file
     parseStatus = parseDeviceConfig(obj);
-    print "\nTEST STEP 1 : Update resolution settings & room ID in rms.conf file and enable rms logging"
-    print "EXPECTED RESULT : rms.conf should have required resolution,room ID & config.lua file append section should be uncommented"
+    print("\nTEST STEP 1 : Update resolution settings & room ID in rms.conf file and enable rms logging")
+    print("EXPECTED RESULT : rms.conf should have required resolution,room ID & config.lua file append section should be uncommented")
     tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
     tdk_path  = tdkcConfigParserUtility.tdk_path
     cmd = "sh " + tdk_path + "updateRMSConf.sh \"configure\""
-    print "Command to be executed : %s" %(cmd)
+    print("Command to be executed : %s" %(cmd))
     tdkTestObj.addParameter("command", cmd);
     tdkTestObj.executeTestCase(expectedresult);
     actualresult = tdkTestObj.getResult();
     if expectedresult in actualresult:
         cmdOutput = tdkTestObj.getResultDetails();
-        print "rms.conf & config.lua updated successfully"
-        print "ACTUAL RESULT  : Command Execution to update resolutions,room ID in rms.conf & enable rms logging Success\n"
+        print("rms.conf & config.lua updated successfully")
+        print("ACTUAL RESULT  : Command Execution to update resolutions,room ID in rms.conf & enable rms logging Success\n")
         tdkTestObj.setResultStatus("SUCCESS");
 
         #Reboot
         obj.initiateReboot();
         time.sleep(120);
 
-        print "\n TEST STEP2: Check whether the camera device is streaming or not using rms log"
-        print "EXPECTED RESULT : Should get log prints gst_InitFrame SUCCESS & Inbound connection accepted"
+        print("\n TEST STEP2: Check whether the camera device is streaming or not using rms log")
+        print("EXPECTED RESULT : Should get log prints gst_InitFrame SUCCESS & Inbound connection accepted")
         tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
         expectedresult = "SUCCESS"
         data1 = "gst_InitFrame SUCCESS"
         data2 = "Inbound connection accepted"
         cmd = "awk '/" + data1 + "/{init=$0;next} /" + data2 + "/{print init \"\\n\" $0;exit}' /opt/logs/rms.*.log"
-        print "Command to be executed : %s" %(cmd)
+        print("Command to be executed : %s" %(cmd))
         tdkTestObj.addParameter("command", cmd);
         tdkTestObj.executeTestCase(expectedresult);
         actualresult = tdkTestObj.getResult();
         if expectedresult in actualresult:
             cmdOutput = tdkTestObj.getResultDetails();
             cmdOutput = str(cmdOutput).replace('\\n',"\n").replace("\\\"","\"")
-            print "Value Returned : "
-            print cmdOutput
+            print("Value Returned : ")
+            print(cmdOutput)
             if data1 and data2 in cmdOutput:
                 tdkTestObj.setResultStatus("SUCCESS");
-                print "ACTUAL RESULT : camera device is streaming properly"
-                print "[TEST EXECUTION RESULT ] : SUCCESS\n"
+                print("ACTUAL RESULT : camera device is streaming properly")
+                print("[TEST EXECUTION RESULT ] : SUCCESS\n")
             else:
                 tdkTestObj.setResultStatus("FAILURE");
-                print "ACTUAL RESULT : camera device is not streaming properly"
-                print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                print("ACTUAL RESULT : camera device is not streaming properly")
+                print("[TEST EXECUTION RESULT ] : FAILURE\n")
         else:
             tdkTestObj.setResultStatus("FAILURE");
-            print "ACTUAL RESULT : Not able to check whether camera device is streaming or not"
-            print "[TEST EXECUTION RESULT ] : FAILURE\n"
+            print("ACTUAL RESULT : Not able to check whether camera device is streaming or not")
+            print("[TEST EXECUTION RESULT ] : FAILURE\n")
 
-        print "\nTEST STEP 3 : Revert the configurations in rms.conf and disable rms logging"
-        print "EXPECTED RESULT : rms.conf should be reverted & config.lua file append section should be commented"
+        print("\nTEST STEP 3 : Revert the configurations in rms.conf and disable rms logging")
+        print("EXPECTED RESULT : rms.conf should be reverted & config.lua file append section should be commented")
         tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
         tdk_path  = tdkcConfigParserUtility.tdk_path
         cmd = "sh " + tdk_path + "updateRMSConf.sh \"revert\""
-        print "Command to be executed : %s" %(cmd)
+        print("Command to be executed : %s" %(cmd))
         tdkTestObj.addParameter("command", cmd);
         tdkTestObj.executeTestCase(expectedresult);
         actualresult = tdkTestObj.getResult();
         if expectedresult in actualresult:
             cmdOutput = tdkTestObj.getResultDetails();
             tdkTestObj.setResultStatus("SUCCESS");
-            print "rms.conf & config.lua reverted successfully"
-            print "ACTUAL RESULT  : Command Execution to revert configurations in rms.conf & disable rms logging Success"
-            print "[TEST EXECUTION RESULT ] : SUCCESS\n"
+            print("rms.conf & config.lua reverted successfully")
+            print("ACTUAL RESULT  : Command Execution to revert configurations in rms.conf & disable rms logging Success")
+            print("[TEST EXECUTION RESULT ] : SUCCESS\n")
         else:
             tdkTestObj.setResultStatus("FAILURE");
-            print "Value Returned : %s\n" %(cmdOutput)
-            print "ACTUAL RESULT  : Command Execution to revert configurations in rms.conf & disable rms logging Failed"
-            print "[TEST EXECUTION RESULT ] : FAILURE\n"
+            print("Value Returned : %s\n" %(cmdOutput))
+            print("ACTUAL RESULT  : Command Execution to revert configurations in rms.conf & disable rms logging Failed")
+            print("[TEST EXECUTION RESULT ] : FAILURE\n")
     else:
         tdkTestObj.setResultStatus("FAILURE");
-        print "Value Returned : %s\n" %(cmdOutput)
-        print "ACTUAL RESULT  : Command execution to set resolution ,room ID in rms.conf & enable rms logging Failed"
-        print "[TEST EXECUTION RESULT ] : FAILURE\n"
+        print("Value Returned : %s\n" %(cmdOutput))
+        print("ACTUAL RESULT  : Command execution to set resolution ,room ID in rms.conf & enable rms logging Failed")
+        print("[TEST EXECUTION RESULT ] : FAILURE\n")
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");

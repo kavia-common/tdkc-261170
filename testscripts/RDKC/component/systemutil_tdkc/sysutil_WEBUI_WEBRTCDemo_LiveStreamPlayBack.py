@@ -69,7 +69,7 @@
 </xml>
 
 '''
-# use tdklib library,which provides a wrapper for tdk testcase script 
+# use tdklib library,which provides a wrapper for tdk testcase script
 import tdklib;
 import tdkcConfigParserUtility;
 from tdkcConfigParserUtility import *;
@@ -89,7 +89,7 @@ obj.configureTestCase(ip,port,'sysutil_WEBUI_WEBRTCDemo_PlayLiveStream');
 
 #Get the result of connection with test component and STB
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
     expectedresult = "SUCCESS"
@@ -120,29 +120,29 @@ if "SUCCESS" in result.upper() :
     #Launch WEBRTC Demo page and play video stream
     if wifiConnStatus == "TRUE" and camStreamStatus == "TRUE":
         #Set Selenium grid
-        print "\nTEST STEP : Start selenium Hub, Node and launch the URL in browser"
-        print "EXPECTED RESULT : selenium Hub & Node should be started, URL should be opened in browser"
+        print("\nTEST STEP : Start selenium Hub, Node and launch the URL in browser")
+        print("EXPECTED RESULT : selenium Hub & Node should be started, URL should be opened in browser")
         webrtcDemoURL = tdkcConfigParserUtility.webrtcDemoURL
         UICheckXpath = tdkcConfigParserUtility.UICheckXpath
         UICheckData = tdkcConfigParserUtility.UICheckData
         driver,status = tdkcWEBUIUtility.startSeleniumGrid(tdkTestObj,webrtcDemoURL,UICheckXpath,UICheckData,"NoLogin");
         if status == "SUCCESS":
             tdkTestObj.setResultStatus("SUCCESS");
-            print "ACTUAL RESULT : selenium Hub & Node started , URL opened in browser successfully\n"
+            print("ACTUAL RESULT : selenium Hub & Node started , URL opened in browser successfully\n")
 
             status = tdkcUtility.updateWEBRTCDemoPage(driver);
             if status == "SUCCESS":
                 tdkTestObj.setResultStatus("SUCCESS");
-                print "\nTEST STEP : Start playing video stream by clicking the play button in UI"
-                print "EXPECTED RESULT : Play button should be clicked to start the video"
+                print("\nTEST STEP : Start playing video stream by clicking the play button in UI")
+                print("EXPECTED RESULT : Play button should be clicked to start the video")
                 status = tdkcWEBUIUtility.playStreamInWEBUI(driver);
                 if status == "SUCCESS":
                     tdkTestObj.setResultStatus("SUCCESS");
-                    print "ACTUAL RESULT : Started playing video stream in UI successfully"
+                    print("ACTUAL RESULT : Started playing video stream in UI successfully")
 
                     time.sleep(60)
-                    print "\nTEST STEP: check whether video is playing or not, using rms & browser logs"
-                    print "EXPECTED RESULT : Should get Client joined,WebRTC connection started & DTLS handshake is 1"
+                    print("\nTEST STEP: check whether video is playing or not, using rms & browser logs")
+                    print("EXPECTED RESULT : Should get Client joined,WebRTC connection started & DTLS handshake is 1")
                     tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
                     expectedresult = "SUCCESS"
                     data1="Client joined"
@@ -150,7 +150,7 @@ if "SUCCESS" in result.upper() :
                     data3="DTLS handshake is 1"
                     data4 = "Video added"
                     cmd = "awk '/" + data1 + "/{print $0} /" + data2 + "/{print $0} /" + data3 + "/{print $0}' /opt/logs/rms.*.log"
-                    print "Command to be executed : %s" %(cmd)
+                    print("Command to be executed : %s" %(cmd))
                     tdkTestObj.addParameter("command", cmd);
                     tdkTestObj.executeTestCase(expectedresult);
                     actualresult = tdkTestObj.getResult();
@@ -158,66 +158,66 @@ if "SUCCESS" in result.upper() :
                     if expectedresult in actualresult and expectedresult in status:
                         cmdOutput = tdkTestObj.getResultDetails();
                         cmdOutput = str(cmdOutput).replace('\\n',"\n").replace("\\\"","\"")
-                        print "Value Returned : "
-                        print cmdOutput
-                        print "Browser logs  : "
-                        print msg
+                        print("Value Returned : ")
+                        print(cmdOutput)
+                        print("Browser logs  : ")
+                        print(msg)
                         if data1 and data2 and data3 in cmdOutput and data4 in msg:
                             tdkTestObj.setResultStatus("SUCCESS");
-                            print "ACTUAL RESULT : video is playing properly in web UI"
-                            print "[TEST EXECUTION RESULT :SUCCESS]\n"
+                            print("ACTUAL RESULT : video is playing properly in web UI")
+                            print("[TEST EXECUTION RESULT :SUCCESS]\n")
 
-                            print "\nTEST STEP : Stop playing video stream by clicking the stop button in UI"
-                            print "EXPECTED RESULT : Stop button should be clicked to stop the video"
+                            print("\nTEST STEP : Stop playing video stream by clicking the stop button in UI")
+                            print("EXPECTED RESULT : Stop button should be clicked to stop the video")
                             status = tdkcWEBUIUtility.stopStreamInWEBUI(driver);
                             if status == "SUCCESS":
                                 tdkTestObj.setResultStatus("SUCCESS");
-                                print "ACTUAL RESULT : Stopped playing video stream in UI successfully"
+                                print("ACTUAL RESULT : Stopped playing video stream in UI successfully")
 
                                 time.sleep(60);
-                                print "\nTEST STEP : check whether video is stopped or not, using rms log"
-                                print "EXPECTED RESULT : Should get RMS stopped streaming to client "
+                                print("\nTEST STEP : check whether video is stopped or not, using rms log")
+                                print("EXPECTED RESULT : Should get RMS stopped streaming to client ")
                                 tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
                                 expectedresult = "SUCCESS"
                                 data1="RMS stopped streaming to client"
                                 cmd = "awk '/" + data1 + "/{print $0}' /opt/logs/rms.*.log"
-                                print "Command to be executed : %s" %(cmd)
+                                print("Command to be executed : %s" %(cmd))
                                 tdkTestObj.addParameter("command", cmd);
                                 tdkTestObj.executeTestCase(expectedresult);
                                 actualresult = tdkTestObj.getResult();
                                 if expectedresult in actualresult:
                                     cmdOutput = tdkTestObj.getResultDetails();
                                     cmdOutput = str(cmdOutput).replace('\\n',"\n").replace("\\\"","\"")
-                                    print "Value Returned : "
-                                    print cmdOutput
+                                    print("Value Returned : ")
+                                    print(cmdOutput)
                                     if data1 in cmdOutput:
                                         tdkTestObj.setResultStatus("SUCCESS");
-                                        print "ACTUAL RESULT : video is stopped properly in web UI"
-                                        print "[TEST EXECUTION RESULT :SUCCESS]\n"
+                                        print("ACTUAL RESULT : video is stopped properly in web UI")
+                                        print("[TEST EXECUTION RESULT :SUCCESS]\n")
                                     else:
                                         tdkTestObj.setResultStatus("FAILURE");
-                                        print "ACTUAL RESULT : video is not stopped properly in web UI"
-                                        print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                                        print("ACTUAL RESULT : video is not stopped properly in web UI")
+                                        print("[TEST EXECUTION RESULT ] : FAILURE\n")
                                 else:
                                     tdkTestObj.setResultStatus("FAILURE");
-                                    print "ACTUAL RESULT : Not able to check whether video is stopped or not"
-                                    print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                                    print("ACTUAL RESULT : Not able to check whether video is stopped or not")
+                                    print("[TEST EXECUTION RESULT ] : FAILURE\n")
                             else:
                                 tdkTestObj.setResultStatus("FAILURE");
-                                print "ACTUAL RESULT : Stopping video stream in UI failed\n"
-                                print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                                print("ACTUAL RESULT : Stopping video stream in UI failed\n")
+                                print("[TEST EXECUTION RESULT ] : FAILURE\n")
                         else:
                             tdkTestObj.setResultStatus("FAILURE");
-                            print "ACTUAL RESULT : video is not playing properly in web UI"
-                            print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                            print("ACTUAL RESULT : video is not playing properly in web UI")
+                            print("[TEST EXECUTION RESULT ] : FAILURE\n")
                     else:
                         tdkTestObj.setResultStatus("FAILURE");
-                        print "ACTUAL RESULT : Not able to check whether video is playing or not"
-                        print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                        print("ACTUAL RESULT : Not able to check whether video is playing or not")
+                        print("[TEST EXECUTION RESULT ] : FAILURE\n")
                 else:
                     tdkTestObj.setResultStatus("FAILURE");
-                    print "ACTUAL RESULT : Playing video stream in UI failed"
-                    print "[TEST EXECUTION RESULT ] : FAILURE\n"
+                    print("ACTUAL RESULT : Playing video stream in UI failed")
+                    print("[TEST EXECUTION RESULT ] : FAILURE\n")
             else:
                 tdkTestObj.setResultStatus("FAILURE");
 
@@ -225,18 +225,18 @@ if "SUCCESS" in result.upper() :
             driverQuitStatus = tdkcWEBUIUtility.kill_web_driver(driver)
 
             #Kill selenium hub and node
-            print "Kill selenium hub and node"
+            print("Kill selenium hub and node")
             status = tdkcWEBUIUtility.kill_hub_node()
             if "SUCCESS" in status and driverQuitStatus == "SUCCESS":
                 tdkTestObj.setResultStatus("SUCCESS");
-                print "SUCCESS: WebUI post-requisite set successfully\n"
+                print("SUCCESS: WebUI post-requisite set successfully\n")
             else:
                 tdkTestObj.setResultStatus("FAILURE");
-                print "FAILURE: WebUI post-requisite not set\n"
+                print("FAILURE: WebUI post-requisite not set\n")
         else:
             tdkTestObj.setResultStatus("FAILURE");
-            print "Failed to set selenium grid and launch the WEBRTC Demo URL"
-            print "[TEST EXECUTION RESULT ] : FAILURE\n"
+            print("Failed to set selenium grid and launch the WEBRTC Demo URL")
+            print("[TEST EXECUTION RESULT ] : FAILURE\n")
 
     #Setting post-requisite : disconnect wifi & revert rms conf
     if expectedresult in wifiConfStatus and expectedresult in rmsConfStatus:
@@ -244,13 +244,10 @@ if "SUCCESS" in result.upper() :
         revertRMSConfStatus  = tdkcUtility.revertRMSConf(obj);
 
         if expectedresult in revertWIFIConfStatus and expectedresult in revertRMSConfStatus:
-            print "Rebooting the device to reset the network connections & rms conf ..."
+            print("Rebooting the device to reset the network connections & rms conf ...")
             obj.initiateReboot();
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");
-
-
-

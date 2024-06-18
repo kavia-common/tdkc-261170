@@ -93,45 +93,44 @@ obj.configureTestCase(ip,port,'sysutil_IsV4L2ModuleEnabled');
 
 #Get the result of connection with test component and RDKC
 result =obj.getLoadModuleResult();
-print "[LIB LOAD STATUS]  :  %s" %result;
+print("[LIB LOAD STATUS]  :  %s" %result);
 
 if "SUCCESS" in result.upper() :
     obj.setLoadModuleStatus("SUCCESS");
     expectedresult = "SUCCESS"
-    print "\nTEST STEP 1 : To check whether v4l2 module is enabled/loaded or not"
-    print "EXPECTED RESULT : Should get the list of v4l2 modules from lsmod"
+    print("\nTEST STEP 1 : To check whether v4l2 module is enabled/loaded or not")
+    print("EXPECTED RESULT : Should get the list of v4l2 modules from lsmod")
     tdkTestObj = obj.createTestStep('ExecuteCmd_TDKC');
     #cmd = "lsmod | grep ^\"\<bcm2835_v4l2\>\""
     cmd = "lsmod | grep v4l2 | tr '\\n' ';'"
-    print "Command to be executed : %s" %(cmd)
+    print("Command to be executed : %s" %(cmd))
     tdkTestObj.addParameter("command", cmd);
     tdkTestObj.executeTestCase(expectedresult);
     actualresult = tdkTestObj.getResult();
     if expectedresult in actualresult:
         cmdOutput = tdkTestObj.getResultDetails();
         cmdOutput = cmdOutput.replace('\\n',"");
-        print "ACTUAL RESULT  : Command Execution v4l2 load module status success"
-        print "Value Returned : "
+        print("ACTUAL RESULT  : Command Execution v4l2 load module status success")
+        print("Value Returned : ")
         for module in cmdOutput.split(';'):
-            print module
+            print(module)
 
-        print "TEST STEP 2 : To check whether bcm2835_v4l2 loaded or not"
-        print "EXPECTED RESULT : bcm2835_v4l2 entry should be available"
+        print("TEST STEP 2 : To check whether bcm2835_v4l2 loaded or not")
+        print("EXPECTED RESULT : bcm2835_v4l2 entry should be available")
         if "bcm2835_v4l2" in cmdOutput.strip(" "):
-            print "ACTUAL RESULT   : v4l2 Module Enabled/Loaded"
-            print "[TEST EXECUTION RESULT] : SUCCESS\n"
+            print("ACTUAL RESULT   : v4l2 Module Enabled/Loaded")
+            print("[TEST EXECUTION RESULT] : SUCCESS\n")
             tdkTestObj.setResultStatus("SUCCESS");
         else:
-            print "ACTUAL RESULT   : v4l2 Module Disabled"
-            print "[TEST EXECUTION RESULT] : FAILURE\n"
+            print("ACTUAL RESULT   : v4l2 Module Disabled")
+            print("[TEST EXECUTION RESULT] : FAILURE\n")
             tdkTestObj.setResultStatus("FAILURE");
     else:
-        print "ACTUAL RESULT  : Command execution to check v4l2 load module status Failed"
-        print "Value Returned : %s\n" %(cmdOutput)
+        print("ACTUAL RESULT  : Command execution to check v4l2 load module status Failed")
+        print("Value Returned : %s\n" %(cmdOutput))
         tdkTestObj.setResultStatus("FAILURE");
 
     obj.unloadModule("systemutil_tdkc");
 else:
-    print "Failed to load the module";
+    print("Failed to load the module");
     obj.setLoadModuleStatus("FAILURE");
-
